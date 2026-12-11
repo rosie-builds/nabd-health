@@ -26,6 +26,15 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -98,25 +107,37 @@ export function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="mobile-nav"
-            className="mobile-nav"
-            initial={reduce ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.24 }}
-          >
-            <nav className="container mobile-nav-inner" aria-label={t.nav.menu}>
-              {links.map((l) => (
-                <Link key={l.href} href={l.href} className="mobile-link" onClick={() => setOpen(false)}>
-                  {l.label}
+          <>
+            <motion.button
+              type="button"
+              className="mobile-nav-backdrop"
+              aria-label={t.nav.close}
+              onClick={() => setOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            />
+            <motion.div
+              id="mobile-nav"
+              className="mobile-nav"
+              initial={reduce ? { opacity: 1 } : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.24 }}
+            >
+              <nav className="container mobile-nav-inner" aria-label={t.nav.menu}>
+                {links.map((l) => (
+                  <Link key={l.href} href={l.href} className="mobile-link" onClick={() => setOpen(false)}>
+                    {l.label}
+                  </Link>
+                ))}
+                <Link href="/for-facilities#post" className="btn btn-primary" onClick={() => setOpen(false)}>
+                  {t.nav.postRole}
                 </Link>
-              ))}
-              <Link href="/for-facilities#post" className="btn btn-primary" onClick={() => setOpen(false)}>
-                {t.nav.postRole}
-              </Link>
-            </nav>
-          </motion.div>
+              </nav>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

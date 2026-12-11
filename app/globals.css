@@ -134,9 +134,16 @@ button {
   top: 0;
   z-index: 60;
   background: rgba(250, 247, 241, 0.86);
-  backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(14px);
+  pointer-events: none;
 }
 
 .site-header.is-scrolled {
@@ -305,16 +312,31 @@ html[lang="ar"] .brand-tag {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
-.mobile-nav {
+.mobile-nav-backdrop {
   position: fixed;
+  inset: 64px 0 0;
+  z-index: 59;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(20, 33, 31, 0.34);
+  cursor: default;
+}
+.mobile-nav {
+  position: absolute;
   inset-inline: 0;
-  top: 72px;
-  bottom: 0;
+  top: 100%;
+  bottom: auto;
+  max-height: calc(100dvh - 5rem);
   background: var(--paper);
   border-top: 1px solid var(--line);
+  border-radius: 0 0 1.25rem 1.25rem;
   padding-block: 1.5rem 2rem;
   overflow-y: auto;
-  z-index: 55;
+  z-index: 65;
+  box-shadow: 0 24px 48px rgba(20, 33, 31, 0.18);
 }
 
 .mobile-nav-inner {
@@ -1915,7 +1937,7 @@ html[lang="ar"] .footer-col h3 {
     min-height: 64px;
   }
   .mobile-nav {
-    top: 64px;
+    top: 100%;
   }
   .brand-tag {
     display: none;
