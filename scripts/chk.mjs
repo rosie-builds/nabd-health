@@ -1,0 +1,12 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 844 });
+await p.goto("http://127.0.0.1:4321/nabd-health/", { waitUntil: "networkidle2" });
+await new Promise(r => setTimeout(r, 3000));
+console.log("initial:", await p.evaluate(() => [...document.querySelectorAll(".stat-value")].map(e => e.textContent)));
+console.log("html3:", await p.evaluate(() => document.querySelectorAll(".stat-value")[2]?.outerHTML));
+await p.evaluate(() => document.querySelectorAll(".stat-value")[2]?.scrollIntoView({block:"center"}));
+await new Promise(r => setTimeout(r, 2500));
+console.log("after scroll:", await p.evaluate(() => [...document.querySelectorAll(".stat-value")].map(e => e.textContent)));
+await b.close();
