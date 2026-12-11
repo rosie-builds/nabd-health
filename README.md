@@ -16,6 +16,46 @@ A bilingual (English / Egyptian Arabic) directory and hiring platform for Egypti
 - **Bilingual** — a header toggle switches the whole site between English and Egyptian Arabic, flips the document to RTL and persists the choice.
 - **PWA** — web manifest, maskable icons and a service worker that precaches the shell and serves it offline.
 
+## Screenshots
+
+Captured from the live site at 1440px and 390px.
+
+**Home, English, desktop**
+
+![Home page in English at 1440px](screenshots/home-en-desktop.jpg)
+
+**Home, Arabic, desktop (full RTL)**
+
+![Home page in Arabic at 1440px, right to left](screenshots/home-ar-desktop.jpg)
+
+**Home, English, mobile**
+
+![Home page in English at 390px](screenshots/home-en-mobile.jpg)
+
+**Home, Arabic, mobile**
+
+![Home page in Arabic at 390px](screenshots/home-ar-mobile.jpg)
+
+**Talent directory — search, filters and availability**
+
+![Talent directory with filter bar and profile cards](screenshots/talent-desktop.jpg)
+
+**Profile page with interview request**
+
+![Doctor profile page](screenshots/profile-desktop.jpg)
+
+**Facilities directory**
+
+![Facilities directory](screenshots/facilities-desktop.jpg)
+
+**Job board**
+
+![Open roles page](screenshots/jobs-desktop.jpg)
+
+**For facilities — steps, features, FAQ and post-a-role form**
+
+![For facilities page](screenshots/for-facilities-desktop.jpg)
+
 ## Stack
 
 - Next.js 15 (App Router, `output: "export"`, deployed to GitHub Pages)
